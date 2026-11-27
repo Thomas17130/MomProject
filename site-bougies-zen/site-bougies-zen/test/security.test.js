@@ -149,7 +149,7 @@ test('admin authentication enforces origin and creates a protected session', asy
     body: JSON.stringify({
       name: 'Test',
       ref: 'TEST-001',
-      category: 'deco',
+      category: 'cadres',
       price: 10,
       description: 'Test',
       image: 'http://example.com/image.jpg'

@@ -381,6 +381,11 @@ textarea:focus-visible {
   overflow: hidden;
 }
 
+.section.arrivals {
+  padding-right: 0;
+  padding-left: 0;
+}
+
 .section-top {
   display: flex;
   max-width: 1260px;
@@ -405,7 +410,8 @@ textarea:focus-visible {
 }
 
 .carousel-viewport {
-  max-width: 1260px;
+  width: 70%;
+  max-width: none;
   margin: auto;
   overflow: hidden;
 }
@@ -451,7 +457,8 @@ textarea:focus-visible {
 
 .creation {
   grid-area: 1 / 1;
-  width: min(100%, 800px);
+  width: 100%;
+  max-width: none;
   margin: 0 auto;
   opacity: 0;
   visibility: hidden;
@@ -472,7 +479,7 @@ textarea:focus-visible {
 
 .creation-photo {
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #e1e8dd;
 }
@@ -482,8 +489,16 @@ textarea:focus-visible {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
   transition: transform 0.5s;
+}
+
+.creation-photo img {
+  object-fit: contain;
+  object-position: center;
+}
+
+.atelier-photo img {
+  object-fit: cover;
 }
 
 .creation-photo a,
@@ -491,10 +506,6 @@ textarea:focus-visible {
   display: block;
   width: 100%;
   height: 100%;
-}
-
-.creation:hover .creation-photo img {
-  transform: scale(1.035);
 }
 
 .creation-label {
@@ -546,10 +557,12 @@ textarea:focus-visible {
 .atelier-photo {
   position: relative;
   height: 560px;
-  background: #d3dfd5;
 }
 
 .atelier-photo img {
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
   object-position: center;
 }
 
@@ -637,7 +650,7 @@ textarea:focus-visible {
 
 .story-layout {
   display: grid;
-  grid-template-columns: 500px minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-columns: 500px minmax(0, 1fr);
   align-items: stretch;
   gap: clamp(24px, 3vw, 48px);
   max-width: 1600px;
@@ -662,7 +675,7 @@ textarea:focus-visible {
   grid-column: 1 / -1;
   margin: 0;
   color: #e1e9e2;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .story-context strong {
@@ -688,26 +701,27 @@ textarea:focus-visible {
 
 .story-practices {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
+  width: 100%;
+  max-width: 1600px;
+  margin: clamp(28px, 4vw, 56px) auto 0;
 }
 
 .story-practice {
-  padding: 24px;
-  border: 1px solid rgba(244, 245, 236, 0.35);
-  text-align: left;
+  position: relative;
+  padding: 0;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
 }
 
-.story-practice h3 {
-  margin: 0 0 8px;
-  color: #f0b9aa;
-  font: 500 24px/1.25 var(--display);
-}
-
-.story-practice p {
-  margin: 0;
-  color: #e1e9e2;
-  font-size: 13px;
+.story-practice img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
 }
 
 /* Événements */
@@ -1046,10 +1060,6 @@ textarea:focus-visible {
     padding: 78px 6%;
   }
 
-  .creation {
-    width: clamp(250px, 52vw, 340px);
-  }
-
   .atelier {
     grid-template-columns: 1fr;
     gap: 38px;
@@ -1169,10 +1179,7 @@ textarea:focus-visible {
   }
 
   .story-practices {
-    display : flex;
-    flex-direction: column;
-    justify-content : space-evenly;
-
+    grid-template-columns: 1fr;
   }
 
   .signature p {

@@ -9,9 +9,13 @@ const formMessage = document.getElementById('productFormMessage');
 const listMessage = document.getElementById('adminListMessage');
 const countLabel = document.getElementById('adminProductCount');
 const categoryNames = {
-  noel: 'Noël', bapteme: 'Baptême', mariage: 'Mariage',
-  'plaisir-offrir': "Plaisir d'offrir", anniversaire: 'Anniversaire',
-  deco: 'Déco', 'bien-etre': 'Bien-être', composition: 'Composition'
+  cadres: 'Cadres',
+  composition: 'Composition',
+  noel: 'Noël',
+  'plaisir-offrir': "Plaisir d'offrir",
+  'portes-cles': 'Portes clés',
+  serenite: 'Sérénité',
+  tendresse: 'Tendresse'
 };
 
 async function apiRequest(url, options = {}) {

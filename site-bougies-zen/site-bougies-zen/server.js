@@ -21,8 +21,8 @@ const trustProxyHops = process.env.TRUST_PROXY_HOPS === undefined
   : Number(process.env.TRUST_PROXY_HOPS);
 const sessionCookieName = isProduction ? '__Host-manoucrea.sid' : 'manoucrea.sid';
 const categories = new Set([
-  'noel', 'bapteme', 'mariage', 'plaisir-offrir',
-  'anniversaire', 'deco', 'bien-etre', 'composition'
+  'cadres', 'composition', 'noel', 'plaisir-offrir',
+  'portes-cles', 'serenite', 'tendresse'
 ]);
 const publicFiles = new Set([
   'index.html', 'catalogue.html', 'produit.html', 'admin.html',

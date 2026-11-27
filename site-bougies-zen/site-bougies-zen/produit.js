@@ -1,12 +1,11 @@
 const categoryLabels = {
+  cadres: 'Cadres',
+  composition: 'Composition',
   noel: 'Noël',
-  bapteme: 'Baptême',
-  mariage: 'Mariage',
   'plaisir-offrir': "Plaisir d'offrir",
-  anniversaire: 'Anniversaire',
-  deco: 'Déco',
-  'bien-etre': 'Bien-être',
-  composition: 'Composition'
+  'portes-cles': 'Portes clés',
+  serenite: 'Sérénité',
+  tendresse: 'Tendresse'
 };
 const detail = document.getElementById('productDetail');
 const productId = new URLSearchParams(window.location.search).get('id');

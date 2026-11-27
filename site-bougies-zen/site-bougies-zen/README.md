@@ -31,7 +31,7 @@ Ne publiez jamais `.env` et ne partagez pas le mot de passe SMTP. En production,
 
 ## Catalogue et administration
 
-- `catalogue.html` : recherche et filtres par Noël, Baptême, Mariage, Plaisir d'offrir, Anniversaire, Déco, Bien-être et Composition.
+- `catalogue.html` : recherche et filtres par Cadres, Composition, Noël, Plaisir d'offrir, Portes clés, Sérénité et Tendresse.
 - `produit.html` : fiche détaillée ouverte depuis le catalogue, avec photo, description, prix et référence.
 - `admin.html` : connexion, création, modification et suppression de produits.
 - `data/products.json` : données du catalogue, modifiées par le serveur et partagées par les visiteurs.
