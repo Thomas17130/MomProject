@@ -5,10 +5,10 @@
 Le catalogue, l'administration et l'envoi du formulaire nécessitent le serveur Node.js. N'ouvrez pas les pages HTML directement dans le navigateur.
 
 1. Installez Node.js 20 ou une version LTS plus récente.
-2. Dans ce dossier, installez les dépendances verrouillées avec `npm ci`.
+2. Depuis la racine du dépôt, installez les dépendances verrouillées avec `npm ci`.
 3. Copiez `.env.example` vers `.env`.
 4. Dans `.env`, remplacez les valeurs d'exemple. `SESSION_SECRET` doit contenir au moins 32 caractères aléatoires et `ADMIN_PASSWORD` au moins 16 caractères. Générez un secret avec `node -e "console.log(require('node:crypto').randomBytes(48).toString('base64url'))"` et choisissez un mot de passe unique dans un gestionnaire de mots de passe.
-5. Lancez `npm start`, puis ouvrez `http://localhost:3000`.
+5. Depuis la racine du dépôt, lancez `npm start`, puis ouvrez `http://localhost:3000`.
 
 La page d'administration est accessible directement à `http://localhost:3000/admin.html` ; aucun lien vers elle n'est affiché aux visiteurs. Ajoutez cette adresse à vos favoris pour y accéder facilement. L'adresse n'est pas une protection : l'accès reste protégé par le mot de passe administrateur.
 

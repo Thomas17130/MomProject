@@ -1,0 +1,15 @@
+{
+  "name": "projet-maman",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "site-bougies-zen/site-bougies-zen"
+  ],
+  "scripts": {
+    "start": "npm run start --workspace=lueur-dame-site",
+    "test": "npm test --workspace=lueur-dame-site"
+  }
+}
