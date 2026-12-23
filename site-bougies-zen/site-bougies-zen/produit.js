@@ -10,6 +10,16 @@ const categoryLabels = {
 const detail = document.getElementById('productDetail');
 const productId = new URLSearchParams(window.location.search).get('id');
 
+function updateMeta(attribute, key, content) {
+  let meta = document.querySelector(`meta[${attribute}="${key}"]`);
+  if (!meta) {
+    meta = document.createElement('meta');
+    meta.setAttribute(attribute, key);
+    document.head.append(meta);
+  }
+  meta.setAttribute('content', content);
+}
+
 function showError(message) {
   const paragraph = document.createElement('p');
   paragraph.className = 'empty-state';
@@ -26,18 +36,60 @@ if (!productId) {
       return response.json();
     })
     .then(product => {
-      document.title = `${product.name} — ManouCréa`;
+      document.title = `${product.name} | Création artisanale — ManouCréa`;
+      const images = product.images || [product.image];
+      const seoDescription = `${product.name}, création artisanale faite main par ManouCréa. ${product.description}`
+        .replace(/\s+/g, ' ')
+        .trim();
+      const metaDescription = seoDescription.length > 160
+        ? `${seoDescription.slice(0, 157).trimEnd()}…`
+        : seoDescription;
+      const imageUrl = new URL(images[0], window.location.href).href;
+      updateMeta('name', 'description', metaDescription);
+      updateMeta('property', 'og:title', document.title);
+      updateMeta('property', 'og:description', metaDescription);
+      updateMeta('property', 'og:image', imageUrl);
+      updateMeta('name', 'twitter:title', document.title);
+      updateMeta('name', 'twitter:description', metaDescription);
+      updateMeta('name', 'twitter:image', imageUrl);
       const image = document.createElement('img');
       image.className = 'product-detail-image';
-      image.src = product.image;
+      image.src = images[0];
       image.alt = product.name;
       const imageLink = document.createElement('a');
       imageLink.className = 'product-detail-image-link';
-      imageLink.href = product.image;
+      imageLink.href = images[0];
       imageLink.target = '_blank';
       imageLink.rel = 'noopener';
       imageLink.setAttribute('aria-label', `Agrandir la photo de ${product.name}`);
       imageLink.append(image);
+      const gallery = document.createElement('div');
+      gallery.className = 'product-detail-gallery';
+      gallery.append(imageLink);
+      if (images.length > 1) {
+        const thumbnails = document.createElement('div');
+        thumbnails.className = 'product-detail-thumbnails';
+        thumbnails.setAttribute('aria-label', 'Autres photos du produit');
+        images.forEach((imageUrl, index) => {
+          const thumbnail = document.createElement('button');
+          thumbnail.className = 'product-detail-thumbnail';
+          thumbnail.type = 'button';
+          thumbnail.setAttribute('aria-label', `Afficher la photo ${index + 1} sur ${images.length}`);
+          thumbnail.setAttribute('aria-pressed', String(index === 0));
+          const thumbnailImage = document.createElement('img');
+          thumbnailImage.src = imageUrl;
+          thumbnailImage.alt = '';
+          thumbnail.append(thumbnailImage);
+          thumbnail.addEventListener('click', () => {
+            image.src = imageUrl;
+            imageLink.href = imageUrl;
+            thumbnails.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', 'false'));
+            thumbnail.setAttribute('aria-pressed', 'true');
+          });
+          thumbnails.append(thumbnail);
+        });
+        gallery.append(thumbnails);
+      }
 
       const content = document.createElement('div');
       content.className = 'product-detail-copy';
@@ -62,7 +114,7 @@ if (!productId) {
       contact.href = `index.html#contact`;
       contact.textContent = 'Poser une question';
       content.append(category, name, reference, price, descriptionLabel, description, contact);
-      detail.replaceChildren(imageLink, content);
+      detail.replaceChildren(gallery, content);
     })
     .catch(error => showError(error.message));
 }

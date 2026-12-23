@@ -23,7 +23,9 @@ Ne publiez jamais `.env` et ne partagez pas le mot de passe SMTP. En production,
 - Les réponses appliquent des en-têtes de sécurité et une politique CSP. Les formulaires vérifient l'origine, limitent la taille des requêtes et appliquent une limitation de débit.
 - Utilisez HTTPS en production. Le cookie d'administration est alors `Secure`, `HttpOnly`, `SameSite=Strict`, limité à `/` et protégé par le préfixe `__Host-`.
 - Définissez `NODE_ENV=production` dans la configuration de l'hébergeur pour activer les protections spécifiques à la production ; gardez `NODE_ENV=development` uniquement en local.
+- En production, définissez `PUBLIC_ORIGIN` à l'origine HTTPS exacte du site (par exemple `https://exemple.fr`). Le serveur refuse de démarrer sans cette valeur et l'utilise pour valider l'origine et l'hôte des connexions d'administration.
 - `TRUST_PROXY_HOPS` vaut `0` par défaut. Derrière un reverse proxy HTTPS, réglez-le sur le nombre exact de proxies de confiance entre Internet et l'application. Ne l'activez pas si les clients peuvent se connecter directement au serveur.
+- Les sessions et la limitation des tentatives de connexion sont stockées en mémoire : n'exécutez qu'une seule instance serveur. Pour plusieurs instances, configurez un stockage partagé pour les sessions et le limiteur avant d'activer la montée en charge.
 - Le stockage de session est en mémoire, borné et nettoyé automatiquement. Il convient à une seule instance : les sessions disparaissent au redémarrage. Pour plusieurs instances ou une disponibilité persistante, configurez un stockage de sessions partagé et un stockage partagé pour les limites de débit auprès de l'hébergeur.
 - Placez l'application derrière le proxy HTTPS de l'hébergeur ou un service de protection adapté, et n'exposez publiquement que le port HTTPS. Une application seule ne peut pas garantir une protection contre les attaques volumétriques ou les indisponibilités de son fournisseur.
 - Avant chaque publication, exécutez `npm test` et `npm audit`. N'exposez pas le serveur d'administration ou le port Node directement si votre hébergeur fournit un proxy HTTPS.
@@ -31,9 +33,11 @@ Ne publiez jamais `.env` et ne partagez pas le mot de passe SMTP. En production,
 
 ## Catalogue et administration
 
+- `eft.html` et `lahochi.html` : pages dédiées aux pratiques EFT et LaHoChi, accessibles depuis le menu « Mes autres pratiques ».
 - `catalogue.html` : recherche et filtres par Cadres, Composition, Noël, Plaisir d'offrir, Portes clés, Sérénité et Tendresse.
 - `produit.html` : fiche détaillée ouverte depuis le catalogue, avec photo, description, prix et référence.
-- `admin.html` : connexion, création, modification et suppression de produits.
+- `admin.html` : connexion, gestion des produits et de leurs photos, des événements à venir et des images du carrousel.
 - `data/products.json` : données du catalogue, modifiées par le serveur et partagées par les visiteurs.
+- `data/events.json` et `data/carousel.json` : événements et photos affichés sur la page d'accueil.
 
-Les images des produits sont renseignées par URL HTTPS dans l'administration. Faites une copie de `data/products.json` avant toute migration ou déploiement. Pour une mise en production avec plusieurs instances serveur, utilisez un stockage de sessions persistant en plus de la base produit.
+Les photos se sélectionnent depuis l'administration et sont enregistrées dans `images/uploads` (JPG, PNG ou WebP, 8 Mo maximum par image). Faites une copie des fichiers JSON et du dossier `images/uploads` avant toute migration ou déploiement. Pour une mise en production avec plusieurs instances serveur, utilisez un stockage partagé pour les données et les images, ainsi qu'un stockage de sessions persistant.

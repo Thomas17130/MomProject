@@ -46,7 +46,8 @@
           <label for="productName">Nom</label>
           <input id="productName" name="name" maxlength="120" required>
           <label for="productRef">Référence</label>
-          <input id="productRef" name="ref" maxlength="40" required>
+          <input id="productRef" name="ref" maxlength="180" required>
+          <small>Générée à partir du nom et du prochain numéro. Remplacez « couleur » directement dans la référence.</small>
           <label for="productCategory">Catégorie</label>
           <select id="productCategory" name="category" required>
             <option value="cadres">Cadres</option>
@@ -59,8 +60,10 @@
           </select>
           <label for="productPrice">Prix (€)</label>
           <input id="productPrice" name="price" type="number" min="0" max="100000" step="0.01" required>
-          <label for="productImage">Adresse de l'image</label>
-          <input id="productImage" name="image" type="url" placeholder="https://…" required>
+          <span class="admin-field-label">Photos du produit</span>
+          <input id="productImagesInput" class="visually-hidden" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-hidden="true" tabindex="-1">
+          <button class="btn btn-light" id="chooseProductImages" type="button">Ajouter des photos</button>
+          <div class="admin-image-previews" id="productImagePreviews" aria-live="polite"></div>
           <label for="productDescription">Description</label>
           <textarea id="productDescription" name="description" rows="5" maxlength="5000" required></textarea>
           <div class="form-actions">
@@ -73,6 +76,60 @@
           <div class="admin-product-list" id="adminProductList" aria-live="polite"></div>
           <p class="form-message" id="adminListMessage" role="status"></p>
         </div>
+      </div>
+    </section>
+    <section class="admin-workspace admin-manager" id="eventsWorkspace" hidden>
+      <div class="admin-toolbar">
+        <h2>Événements à venir</h2>
+      </div>
+      <div class="admin-columns">
+        <form class="admin-manager-form" id="eventForm">
+          <h3 id="eventFormTitle">Nouvel événement</h3>
+          <input type="hidden" id="eventId">
+          <label for="eventTitle">Nom de l'événement</label>
+          <input id="eventTitle" maxlength="100" required>
+          <label for="eventDate">Date</label>
+          <input id="eventDate" type="date" required>
+          <label for="eventLocation">Lieu</label>
+          <input id="eventLocation" maxlength="150" required>
+          <label for="eventDescription">Description</label>
+          <textarea id="eventDescription" rows="4" maxlength="1000" required></textarea>
+          <div class="form-actions">
+            <button class="btn btn-dark" id="saveEventButton" type="submit">Ajouter l'événement</button>
+            <button class="text-button" id="cancelEventEdit" type="button" hidden>Annuler</button>
+          </div>
+          <p class="form-message" id="eventFormMessage" role="status"></p>
+        </form>
+        <div class="admin-manager-list" id="adminEventList" aria-live="polite"></div>
+      </div>
+    </section>
+    <section class="admin-workspace admin-manager" id="carouselWorkspace" hidden>
+      <div class="admin-toolbar">
+        <h2>Photos du carrousel</h2>
+      </div>
+      <div class="admin-columns">
+        <form class="admin-manager-form" id="carouselForm">
+          <h3 id="carouselFormTitle">Ajouter une photo</h3>
+          <input type="hidden" id="carouselId">
+          <label for="carouselTitle">Titre</label>
+          <input id="carouselTitle" maxlength="100" required>
+          <label for="carouselLabel">Texte sur la photo</label>
+          <input id="carouselLabel" maxlength="100" required>
+          <label for="carouselTag">Catégorie</label>
+          <input id="carouselTag" maxlength="100" required>
+          <label for="carouselAlt">Description de la photo (accessibilité)</label>
+          <input id="carouselAlt" maxlength="250" required>
+          <span class="admin-field-label">Photo</span>
+          <input id="carouselImageInput" class="visually-hidden" type="file" accept="image/jpeg,image/png,image/webp" aria-hidden="true" tabindex="-1">
+          <button class="btn btn-light" id="chooseCarouselImage" type="button">Choisir une photo</button>
+          <div class="admin-image-previews" id="carouselImagePreview" aria-live="polite"></div>
+          <div class="form-actions">
+            <button class="btn btn-dark" id="saveCarouselButton" type="submit">Ajouter au carrousel</button>
+            <button class="text-button" id="cancelCarouselEdit" type="button" hidden>Annuler</button>
+          </div>
+          <p class="form-message" id="carouselFormMessage" role="status"></p>
+        </form>
+        <div class="admin-manager-list" id="adminCarouselList" aria-live="polite"></div>
       </div>
     </section>
   </main>

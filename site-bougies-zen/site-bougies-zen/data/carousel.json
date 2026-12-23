@@ -1,0 +1,130 @@
+[
+  {
+    "id": "cadres",
+    "image": "images/carousel/cadres.jpg",
+    "alt": "Deux cadres décoratifs fleuris réalisés à la main",
+    "label": "Cadres décoratifs",
+    "tag": "Cadres fleuris",
+    "title": "Douceur encadrée"
+  },
+  {
+    "id": "composition-fleurs",
+    "image": "images/carousel/composition-fleurs.jpg",
+    "alt": "Composition florale de bougies artisanales dans un panier",
+    "label": "Composition artisanale",
+    "tag": "Composition artisanale",
+    "title": "Composition florale"
+  },
+  {
+    "id": "sapin",
+    "image": "images/carousel/sapin_presentation.jpg",
+    "alt": "Bougies artisanales décorées sur le thème de Noël",
+    "label": "Collection de Noël",
+    "tag": "Noël · fait main",
+    "title": "La magie de Noël"
+  },
+  {
+    "id": "plaisir-offrir",
+    "image": "images/carousel/plaisir-offrir.jpg",
+    "alt": "Bougies artisanales décorées de fleurs",
+    "label": "Idée cadeau",
+    "tag": "Plaisir d'offrir",
+    "title": "Une attention fleurie"
+  },
+  {
+    "id": "cadre-presentation",
+    "image": "images/carousel/cadre_presentation.jpg",
+    "alt": "Cadre décoratif fleuri réalisé à la main",
+    "label": "Cadre décoratif",
+    "tag": "Cadres décoratifs",
+    "title": "Un cadre fleuri"
+  },
+  {
+    "id": "composition-boites",
+    "image": "images/carousel/composition-boites.jpg",
+    "alt": "Deux coffrets garnis de créations florales artisanales",
+    "label": "Coffrets fleuris",
+    "tag": "Cadeaux personnalisés",
+    "title": "Coffrets fleuris"
+  },
+  {
+    "id": "tendresse",
+    "image": "images/carousel/tendresse.jpg",
+    "alt": "Bougies artisanales en forme de petits animaux",
+    "label": "Créations artisanales",
+    "tag": "Créations tendresse",
+    "title": "Petites bougies animales"
+  },
+  {
+    "id": "fleur-lotus",
+    "image": "images/carousel/fleur_de_lotus.jpg",
+    "alt": "Création artisanale en forme de fleur de lotus",
+    "label": "Une touche fleurie",
+    "tag": "Bougies décoratives",
+    "title": "Fleurs de cire"
+  },
+  {
+    "id": "cloche",
+    "image": "images/carousel/cloche_presentation.jpg",
+    "alt": "Création décorative présentée sous une cloche",
+    "label": "Décoration sous cloche",
+    "tag": "Décoration artisanale",
+    "title": "Une création sous cloche"
+  },
+  {
+    "id": "boule-noel",
+    "image": "images/carousel/boule_pere_noel.jpg",
+    "alt": "Création artisanale en forme de boule du Père Noël",
+    "label": "Collection de Noël",
+    "tag": "Noël · fait main",
+    "title": "La boule du Père Noël"
+  },
+  {
+    "id": "lotus-ours",
+    "image": "images/carousel/lotus_et_ours.jpg",
+    "alt": "Créations artisanales en forme de lotus et d'ours",
+    "label": "Créations tendresse",
+    "tag": "Créations artisanales",
+    "title": "Lotus et petit ours"
+  },
+  {
+    "id": "oeufs-dragons",
+    "image": "images/carousel/oeufs_de_dragons.jpg",
+    "alt": "Créations artisanales en forme d'œufs de dragons",
+    "label": "Créations originales",
+    "tag": "Fait main",
+    "title": "Les œufs de dragons"
+  },
+  {
+    "id": "oeufs-lapins",
+    "image": "images/carousel/oeufs_et_lapins.jpg",
+    "alt": "Créations artisanales de Pâques avec des œufs et des lapins",
+    "label": "Créations de saison",
+    "tag": "Créations de saison",
+    "title": "Œufs et petits lapins"
+  },
+  {
+    "id": "paniere",
+    "image": "images/carousel/paniere_presentation.jpg",
+    "alt": "Composition artisanale présentée dans une panière",
+    "label": "Composition artisanale",
+    "tag": "Compositions florales",
+    "title": "Une panière fleurie"
+  },
+  {
+    "id": "paniere-renne",
+    "image": "images/carousel/paniere_renne2.jpg",
+    "alt": "Panière décorative de Noël avec un renne",
+    "label": "Collection de Noël",
+    "tag": "Noël · fait main",
+    "title": "La panière renne"
+  },
+  {
+    "id": "sac",
+    "image": "images/carousel/sac_presentation.jpg",
+    "alt": "Sac décoratif fait main présenté par l'atelier",
+    "label": "Création artisanale",
+    "tag": "Fait main",
+    "title": "Le sac décoratif"
+  }
+]
